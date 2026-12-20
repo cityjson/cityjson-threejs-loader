@@ -42,7 +42,7 @@ export class CityJSONWorkerParser {
 		this.lineMaterial = new CityObjectsLineMaterial( {
 
 			color: 0xffffff,
-			linewidth: 0.001,
+			linewidth: 1.0,
 			vertexColors: false,
 			dashed: false,
 			objectColors: this.objectColors,
