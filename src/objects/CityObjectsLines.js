@@ -24,7 +24,7 @@ export class CityObjectsLines extends LineSegments2 {
 
 		geom.setPositions( new Float32Array( vertices ) );
 
-		const idsArray = new Float32Array( removeDuplicates( geometryData.objectIds ) );
+		const idsArray = new Uint32Array( removeDuplicates( geometryData.objectIds ) );
 		geom.setAttribute( 'objectid', new InstancedBufferAttribute( idsArray, 1 ) );
 
 		const typeArray = new Int32Array( removeDuplicates( geometryData.objectType ) );

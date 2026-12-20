@@ -11,7 +11,7 @@ export class CityObjectsMesh extends Mesh {
 
 		const vertexArray = new Float32Array( vertices );
 		geom.setAttribute( 'position', new BufferAttribute( vertexArray, 3 ) );
-		const idsArray = new Uint16Array( geometryData.objectIds );
+		const idsArray = new Uint32Array( geometryData.objectIds );
 		geom.setAttribute( 'objectid', new BufferAttribute( idsArray, 1 ) );
 		const typeArray = new Uint8Array( geometryData.objectType );
 		geom.setAttribute( 'type', new Int32BufferAttribute( typeArray, 1 ) );

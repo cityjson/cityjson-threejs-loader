@@ -12,7 +12,7 @@ export class CityObjectsInstancedMesh extends InstancedMesh {
 
 		const vertexArray = new Float32Array( vertices );
 		geom.setAttribute( 'position', new BufferAttribute( vertexArray, 3 ) );
-		const idsArray = new Uint16Array( instanceData.objectIds );
+		const idsArray = new Uint32Array( instanceData.objectIds );
 		geom.setAttribute( 'objectid', new InstancedBufferAttribute( idsArray, 1 ) );
 		const typeArray = new Int32Array( instanceData.objectType );
 		geom.setAttribute( 'type', new InstancedBufferAttribute( typeArray, 1 ) );
