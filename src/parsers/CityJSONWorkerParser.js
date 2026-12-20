@@ -42,7 +42,7 @@ export class CityJSONWorkerParser {
 		this.lineMaterial = new CityObjectsLineMaterial( {
 
 			color: 0xffffff,
-			linewidth: 0.001,
+			linewidth: 1.0,
 			vertexColors: false,
 			dashed: false,
 			objectColors: this.objectColors,
@@ -238,7 +238,7 @@ export class CityJSONWorkerParser {
 						templatesGeomData[ i ].setObjectType( instances[ i ].objectType[ j ] );
 						templatesGeomData[ i ].setGeometryIdx( instances[ i ].geometryIds[ j ] );
 
-						const line = new CityObjectsLines( templatesGeomData[ i ].getVertices( vertices ), templatesGeomData[ i ], m, this.lineMaterial );
+						const line = new CityObjectsLines( citymodel, templatesGeomData[ i ].getVertices( vertices ), templatesGeomData[ i ].toObject(), m, this.lineMaterial );
 						line.applyMatrix4( instances[ i ].matrices[ j ] );
 						scene.add( line );
 
@@ -252,7 +252,7 @@ export class CityJSONWorkerParser {
 						templatesGeomData[ i ].setObjectType( instances[ i ].objectType[ j ] );
 						templatesGeomData[ i ].setGeometryIdx( instances[ i ].geometryIds[ j ] );
 
-						const line = new CityObjectsPoints( templatesGeomData[ i ].getVertices( vertices ), templatesGeomData[ i ], m, this.pointsMaterial );
+						const line = new CityObjectsPoints( citymodel, templatesGeomData[ i ].getVertices( vertices ), templatesGeomData[ i ].toObject(), m, this.pointsMaterial );
 						line.applyMatrix4( instances[ i ].matrices[ j ] );
 						scene.add( line );
 

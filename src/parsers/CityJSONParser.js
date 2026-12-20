@@ -226,7 +226,7 @@ export class CityJSONParser {
 						templatesGeomData[ i ].setObjectType( instances[ i ].objectType[ j ] );
 						templatesGeomData[ i ].setGeometryIdx( instances[ i ].geometryIds[ j ] );
 
-						const line = new CityObjectsLines( templatesGeomData[ i ].getVertices( vertices ), templatesGeomData[ i ], this.matrix, this.lineMaterial );
+						const line = new CityObjectsLines( data, templatesGeomData[ i ].getVertices( vertices ), templatesGeomData[ i ].toObject(), this.matrix, this.lineMaterial );
 						line.applyMatrix4( instances[ i ].matrices[ j ] );
 						scene.add( line );
 
@@ -240,7 +240,7 @@ export class CityJSONParser {
 						templatesGeomData[ i ].setObjectType( instances[ i ].objectType[ j ] );
 						templatesGeomData[ i ].setGeometryIdx( instances[ i ].geometryIds[ j ] );
 
-						const line = new CityObjectsPoints( templatesGeomData[ i ].getVertices( vertices ), templatesGeomData[ i ], this.matrix, this.pointsMaterial );
+						const line = new CityObjectsPoints( data, templatesGeomData[ i ].getVertices( vertices ), templatesGeomData[ i ].toObject(), this.matrix, this.pointsMaterial );
 						line.applyMatrix4( instances[ i ].matrices[ j ] );
 						scene.add( line );
 
