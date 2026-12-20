@@ -75,7 +75,7 @@ function init() {
 	renderer.setPixelRatio( window.devicePixelRatio );
 	renderer.setSize( window.innerWidth, window.innerHeight );
 	renderer.setClearColor( params.backgroundColor );
-	renderer.outputEncoding = SRGBColorSpace;
+	renderer.outputColorSpace = SRGBColorSpace;
 
 	document.body.appendChild( renderer.domElement );
 

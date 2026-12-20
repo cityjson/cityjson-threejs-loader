@@ -92,7 +92,7 @@ export class TextureManager {
 
 		new TextureLoader().load( url, ( tex => {
 
-			tex.encoding = SRGBColorSpace;
+			tex.colorSpace = SRGBColorSpace;
 			tex.wrapS = RepeatWrapping;
 			tex.wrapT = RepeatWrapping;
 
@@ -139,7 +139,7 @@ export class TextureManager {
 
 						const tex = new Texture( evt.target );
 
-						tex.encoding = SRGBColorSpace;
+						tex.colorSpace = SRGBColorSpace;
 						tex.wrapS = RepeatWrapping;
 						tex.wrapT = RepeatWrapping;
 						tex.needsUpdate = true;
