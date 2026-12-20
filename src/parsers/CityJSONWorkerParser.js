@@ -206,8 +206,16 @@ export class CityJSONWorkerParser {
 						if ( geometry.type == "GeometryInstance" ) {
 
 							const matrix = new Matrix4();
-							matrix.set( ... geometry.transformationMatrix );
-							matrix.setPosition( ... data.vertices[ geometry.boundaries[ 0 ] ] );
+							if ( geometry.transformationMatrix ) {
+
+								matrix.set( ... geometry.transformationMatrix );
+
+							}
+
+							const referencePoint = data.vertices[ geometry.boundaries[ 0 ] ];
+							matrix.elements[ 12 ] += referencePoint[ 0 ];
+							matrix.elements[ 13 ] += referencePoint[ 1 ];
+							matrix.elements[ 14 ] += referencePoint[ 2 ];
 
 							instances[ geometry.template ].matrices.push( matrix );
 							instances[ geometry.template ].objectIds.push( Object.keys( data.CityObjects ).indexOf( objectId ) );
