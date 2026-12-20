@@ -31,11 +31,11 @@ export class LineParser extends BaseParser {
 
 			const cityObj = this.json.CityObjects[ objectId ];
 
-			const idIdx = this.getObjectIdx( objectId );
+			const idIdx = cityObj ? this.getObjectIdx( objectId ) : - 1;
 
-			const objType = this.getObjectTypeIdx( cityObj.type );
+			const objType = cityObj ? this.getObjectTypeIdx( cityObj.type ) : - 1;
 
-			const lodIdx = this.getLodIndex( cityObj.geometry[ geomIdx ].lod );
+			const lodIdx = this.getLodIndex( geometry.lod );
 
 			const linestrings = geometry.boundaries;
 
