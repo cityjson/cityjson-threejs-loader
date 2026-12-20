@@ -46,23 +46,28 @@ export class TriangleParser extends BaseParser {
 
 		}
 
-		if ( geometryType == "Solid" ) {
+		const flattenGeometry = ( geometry, depth ) => {
 
 			const newGeometry = Object.assign( {}, geometry );
 
-			newGeometry.boundaries = geometry.boundaries.flat( 1 );
+			newGeometry.boundaries = geometry.boundaries.flat( depth );
 
 			if ( geometry.semantics ) {
 
-				newGeometry.semantics.values = geometry.semantics.values.flat( 1 );
+				newGeometry.semantics = Object.assign( {}, geometry.semantics, {
+					values: geometry.semantics.values.flat( depth )
+				} );
 
 			}
 
 			if ( geometry.material ) {
 
+				newGeometry.material = {};
 				for ( const theme in geometry.material ) {
 
-					newGeometry.material[ theme ].values = geometry.material[ theme ].values.flat( 1 );
+					newGeometry.material[ theme ] = Object.assign( {}, geometry.material[ theme ], {
+						values: geometry.material[ theme ].values.flat( depth )
+					} );
 
 				}
 
@@ -70,51 +75,30 @@ export class TriangleParser extends BaseParser {
 
 			if ( geometry.texture ) {
 
+				newGeometry.texture = {};
 				for ( const theme in geometry.texture ) {
 
-					newGeometry.texture[ theme ].values = geometry.texture[ theme ].values.flat( 1 );
+					newGeometry.texture[ theme ] = Object.assign( {}, geometry.texture[ theme ], {
+						values: geometry.texture[ theme ].values.flat( depth )
+					} );
 
 				}
 
 			}
 
 			return newGeometry;
+
+		};
+
+		if ( geometryType == "Solid" ) {
+
+			return flattenGeometry( geometry, 1 );
 
 		}
 
 		if ( geometryType == "MultiSolid" || geometryType == "CompositeSolid" ) {
 
-			const newGeometry = Object.assign( {}, geometry );
-
-			newGeometry.boundaries = geometry.boundaries.flat( 2 );
-
-			if ( geometry.semantics ) {
-
-				newGeometry.semantics.values = geometry.semantics.values.flat( 2 );
-
-			}
-
-			if ( geometry.material ) {
-
-				for ( const theme in geometry.material ) {
-
-					newGeometry.material[ theme ].values = geometry.material[ theme ].values.flat( 2 );
-
-				}
-
-			}
-
-			if ( geometry.texture ) {
-
-				for ( const theme in geometry.texture ) {
-
-					newGeometry.texture[ theme ].values = geometry.texture[ theme ].values.flat( 2 );
-
-				}
-
-			}
-
-			return newGeometry;
+			return flattenGeometry( geometry, 2 );
 
 		}
 
@@ -227,7 +211,7 @@ export class TriangleParser extends BaseParser {
 						const vertex = boundary[ tr[ k + n ] ];
 
 						this.geomData.addVertex( vertex,
-											 	 idIdx,
+												 idIdx,
 												 objType,
 												 surfaceType,
 												 geomIdx,
