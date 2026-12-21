@@ -14,9 +14,23 @@ export class AttributeEvaluator {
 
 	}
 
-	getAttributeValue( objectId, checkParent = true, checkChildren = true ) {
+	getAttributeValue( objectId, checkParent = true, checkChildren = true, visited = new Set() ) {
 
-		const cityobject = this.citymodel.CityObjects[ objectId ];
+		if ( visited.has( objectId ) ) {
+
+			return null;
+
+		}
+
+		const cityobject = this.citymodel && this.citymodel.CityObjects ? this.citymodel.CityObjects[ objectId ] : null;
+		if ( ! cityobject ) {
+
+			return null;
+
+		}
+
+		const currentVisited = new Set( visited );
+		currentVisited.add( objectId );
 
 		if ( cityobject.attributes && cityobject.attributes[ this.attributeName ] !== undefined ) {
 
@@ -24,23 +38,32 @@ export class AttributeEvaluator {
 
 		}
 
-		if ( checkParent && cityobject.parents ) {
+		if ( checkParent && Array.isArray( cityobject.parents ) ) {
 
 			for ( const parentId of cityobject.parents ) {
 
-				return this.getAttributeValue( parentId, true, false );
+				const value = this.getAttributeValue( parentId, true, false, currentVisited );
+				if ( value !== null && value !== undefined ) {
+
+					return value;
+
+				}
 
 			}
 
 		}
 
-		if ( checkChildren && cityobject.children || cityobject.members ) {
+		const related = Array.isArray( cityobject.children ) && cityobject.children.length > 0 ? cityobject.children : cityobject.members;
+		if ( checkChildren && Array.isArray( related ) ) {
 
-			const children = cityobject.children ? cityobject.children : cityobject.members;
+			for ( const childId of related ) {
 
-			for ( const childId of children ) {
+				const value = this.getAttributeValue( childId, false, true, currentVisited );
+				if ( value !== null && value !== undefined ) {
 
-				return this.getAttributeValue( childId, false, true );
+					return value;
+
+				}
 
 			}
 
@@ -78,7 +101,7 @@ export class AttributeEvaluator {
 
 			if ( ! this.includeNulls ) {
 
-				uniqueValues.delete( null );
+				uniqueValues.delete( "null" );
 
 			}
 
